@@ -226,7 +226,7 @@ def loadImage(path, width, height):
     return img
 def initalizepictures(app):
     app.classroom = loadImage('./images/classroom.png', 400, 400)
-    app.letterA = loadImage('./images/letter A.jpg', 100, 100)
+    app.letterA = loadImage('./images/letter A.jpg', 400, 400)
     app.letterB = loadImage('./images/letter B.jpg', 400, 400)
     app.letterC = loadImage('./images/letter C.jpg', 400, 400)
     app.letterD = loadImage('./images/letter D.jpg', 400, 400)
@@ -262,12 +262,6 @@ def initalizeHands(app):
     )
     app.hand_landmarker = vision.HandLandmarker.create_from_options(options)
     app.hand_landmarks_result = None
-    
-
-def detectHands(app):
-    mp_image = mp.Image(image_format=mp.ImageFormat.SRGB,
-                        data=np.array(app.displayFrame))
-    result = app.hand_landmarker.detect(mp_image)
 def detectHands(app):
     mp_image = mp.Image(image_format=mp.ImageFormat.SRGB,
                         data=np.array(app.displayFrame))
